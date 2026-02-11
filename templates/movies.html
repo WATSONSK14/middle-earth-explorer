@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Movies{% endblock %}
+
+{% block body %}
+<section class="movies-section">
+    <h1 class="page-title">Movies</h1>
+    <div class="movies-list">
+        {% for movie in movies %}
+        <div class="movie-item">
+            <a href="{{ url_for('movies.movie_detail', movie_id=movie._id) }}">{{ movie.name }}</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

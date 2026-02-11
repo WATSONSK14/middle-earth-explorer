@@ -1,0 +1,946 @@
+/* ===== Genel ===== */
+:root {
+    --bg: #1a1a1e;
+    --bg-card: #252530;
+    --text: #e8e6e3;
+    --text-muted: #9a9895;
+    --accent: #c9a227;
+    --accent-soft: rgba(201, 162, 39, 0.15);
+    --border: #3a3a42;
+    --radius: 12px;
+    --font: "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font);
+    font-size: 16px;
+    color: var(--text);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Header & Nav ===== */
+.site-header {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+}
+
+.nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.35rem 0.5rem;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+/* ===== Main ===== */
+.main {
+    flex: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 2rem 1.5rem;
+}
+
+/* ===== Filmler sayfası ===== */
+.page-title {
+    margin: 0 0 1.5rem 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.movies-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+.movie-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.875rem 1rem;
+    color: var(--text);
+    font-size: 0.95rem;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.movie-item:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.movie-item a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.movie-item a:hover {
+    color: var(--accent);
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.detail-row dt {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.detail-row dd {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+    margin-top: auto;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+}
+
+.site-footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Characters sayfası ===== */
+.characters-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+.character-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.875rem 1rem;
+    color: var(--text);
+    font-size: 0.95rem;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.character-item:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.character-item a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.character-item a:hover {
+    color: var(--accent);
+}
+
+/* ===== Character detail sayfası ===== */
+.character-detail-section {
+    max-width: 560px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+.character-detail-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+}
+
+.character-detail-name {
+    margin: 0 0 1.25rem 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.character-detail-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.character-detail-list .detail-row dd a.wiki-link {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.character-detail-list .detail-row dd a.wiki-link:hover {
+    text-decoration: underline;
+}
+
+/* ===== Movie detail sayfası ===== */
+.movie-detail-section {
+    max-width: 560px;
+}
+
+.movie-detail-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+}
+
+.movie-detail-name {
+    margin: 0 0 1.25rem 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.movie-detail-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.movie-detail-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.movie-detail-link:hover {
+    text-decoration: underline;
+}
+
+/* ===== Movie quotes sayfası ===== */
+.quotes-subtitle {
+    margin: -0.5rem 0 1.5rem 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.quote-character-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.quote-character-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.quote-character-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 20px var(--accent-soft);
+}
+
+.quote-character-name {
+    margin: 0 0 1rem 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.quote-dialog-list {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.quote-dialog-item {
+    position: relative;
+    margin-bottom: 0.65rem;
+    padding: 0.5rem 0 0.5rem 1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text);
+    border-left: 3px solid var(--accent);
+}
+
+.quote-dialog-item:last-child {
+    margin-bottom: 0;
+}
+
+.quote-dialog-item:last-child {
+    margin-bottom: 0;
+}
+
+.quotes-empty {
+    margin: 0;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--text-muted);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+/* ===== Genel Quotes sayfası ===== */
+.quotes-general-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.quotes-movie-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.quotes-movie-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.quote-dialog-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.quote-dialog-link:hover {
+    color: var(--accent);
+}
+
+/* ===== Quote detail sayfası ===== */
+.quote-detail-section {
+    max-width: 560px;
+}
+
+.quote-detail-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+}
+
+.quote-detail-dialog {
+    margin: 0 0 1.25rem 0;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: var(--text);
+    border-left: 4px solid var(--accent);
+    padding-left: 1rem;
+}
+
+.quote-detail-meta {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.random-quote-again {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: opacity 0.2s;
+}
+
+.random-quote-again:hover {
+    text-decoration: underline;
+}
+
+/* ===== Books sayfası ===== */
+.books-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+.book-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.875rem 1rem;
+    color: var(--text);
+    font-size: 0.95rem;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.book-item:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.book-item a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.book-item a:hover {
+    color: var(--accent);
+}
+
+/* ===== Book detail (chapters) ===== */
+.book-detail-section {
+    max-width: 560px;
+}
+
+.chapter-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chapter-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.875rem 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+    font-size: 0.95rem;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.chapter-item:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.chapter-item:last-child {
+    margin-bottom: 0;
+}
+
+/* CHARACTER LINKS */
+
+.character-item a {
+    color: #e6e6e6;
+    text-decoration: none;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+.character-item a:hover {
+    color: #f1c40f;
+    text-decoration: underline;
+}
+
+
+/* PAGINATION LINKS */
+
+.pagination {
+    margin-top: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pagination-btn {
+    color: #e6e6e6;
+    background-color: #2c2c2c;
+    padding: 6px 12px;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.pagination-btn:hover {
+    background-color: #f1c40f;
+    color: #000;
+}
+
+.pagination-current {
+    background-color: #f1c40f;
+    color: #000;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+
+/* SEARCH FORM */
+
+.search-form {
+    margin-bottom: 20px;
+}
+
+.search-input {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #f1c40f;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.search-btn:hover {
+    background-color: #d4ac0d;
+}
+
+.clear-btn {
+    margin-left: 10px;
+    color: #aaa;
+    text-decoration: none;
+}
+
+.clear-btn:hover {
+    color: #f1c40f;
+}
+
+
+/* ===== HOME PAGE ===== */
+
+/* --- Hero Section --- */
+.hero {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center,
+            rgba(201, 162, 39, 0.06) 0%,
+            transparent 60%);
+    pointer-events: none;
+    animation: heroGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow {
+    0% {
+        opacity: 0.4;
+        transform: scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* --- Animated Ring --- */
+.hero-ring {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 2rem;
+    animation: ringFloat 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(201, 162, 39, 0.3));
+}
+
+.ring-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.ring-outer {
+    animation: ringSpin 20s linear infinite;
+    transform-origin: center;
+}
+
+.ring-inner {
+    animation: ringSpin 30s linear infinite reverse;
+    transform-origin: center;
+}
+
+.ring-mark {
+    animation: ringPulse 3s ease-in-out infinite;
+}
+
+@keyframes ringFloat {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes ringSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ringPulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* --- Hero Title --- */
+.hero-title {
+    margin: 0 0 1.25rem 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.hero-title-line {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+    animation: fadeSlideUp 1s ease-out 0.2s both;
+}
+
+.hero-title-accent {
+    display: block;
+    background: linear-gradient(135deg, #c9a227 0%, #f5d662 40%, #c9a227 70%, #a8851c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    animation: fadeSlideUp 1s ease-out 0.4s both;
+    text-shadow: none;
+}
+
+@keyframes fadeSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Hero Subtitle --- */
+.hero-subtitle {
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    animation: fadeSlideUp 1s ease-out 0.6s both;
+}
+
+/* --- Hero Quote --- */
+.hero-quote {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    position: relative;
+    animation: fadeSlideUp 1s ease-out 0.8s both;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.hero-quote:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 32px rgba(201, 162, 39, 0.12);
+}
+
+.hero-quote blockquote {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.hero-quote cite {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-style: normal;
+    font-weight: 500;
+}
+
+/* --- Feature Cards --- */
+.home-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 2.5rem 0;
+    animation: fadeSlideUp 1s ease-out 1s both;
+}
+
+.feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-decoration: none;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 30px rgba(201, 162, 39, 0.15);
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+.feature-card-wide {
+    grid-column: 1 / -1;
+}
+
+.feature-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    filter: drop-shadow(0 2px 8px rgba(201, 162, 39, 0.2));
+}
+
+.feature-title {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: color 0.2s;
+}
+
+.feature-card:hover .feature-title {
+    color: var(--accent);
+}
+
+.feature-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    flex: 1;
+}
+
+.feature-arrow {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.feature-card:hover .feature-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* --- Divider --- */
+.home-divider {
+    text-align: center;
+    margin: 1rem 0 2rem;
+    position: relative;
+}
+
+.home-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+.divider-star {
+    position: relative;
+    display: inline-block;
+    background: var(--bg);
+    padding: 0 1rem;
+    color: var(--accent);
+    font-size: 1rem;
+    animation: starPulse 4s ease-in-out infinite;
+}
+
+@keyframes starPulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* --- Info Section --- */
+.home-info {
+    max-width: 660px;
+    margin: 0 auto 2rem;
+    text-align: center;
+    animation: fadeSlideUp 1s ease-out 1.2s both;
+}
+
+.home-info-title {
+    margin: 0 0 1rem 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.home-info-text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+.home-info-text a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.home-info-text a:hover {
+    text-decoration: underline;
+}
+
+.home-info-text strong {
+    color: var(--text);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+
+    .movies-list,
+    .characters-list,
+    .books-list {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        padding: 1.25rem 1rem;
+    }
+
+    .hero-title-accent {
+        font-size: 2rem;
+    }
+
+    .hero-title-line {
+        font-size: 1rem;
+    }
+
+    .hero-ring {
+        width: 120px;
+        height: 120px;
+    }
+
+    .home-features {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card-wide {
+        grid-column: auto;
+    }
+
+    .hero-quote {
+        padding: 1rem 1.25rem;
+    }
+}

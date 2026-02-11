@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{% if movie and movie.name %}{{ movie.name }}{% else %}Movie{% endif %}{% endblock %}
+
+{% block body %}
+<section class="movie-detail-section">
+    <a href="{{ url_for('movies.movies') }}" class="back-link">← Movies</a>
+    <div class="movie-detail-card">
+        <h1 class="movie-detail-name">{{ movie.name }}</h1>
+        <dl class="movie-detail-list">
+            <div class="detail-row">
+                <dt>Runtime</dt>
+                <dd>{{ movie.runtimeInMinutes }} min</dd>
+            </div>
+            <div class="detail-row">
+                <dt>Budget</dt>
+                <dd>{{ movie.budgetInMillions|round(1) }}M $</dd>
+            </div>
+            <div class="detail-row">
+                <dt>Box office</dt>
+                <dd>{{ movie.boxOfficeRevenueInMillions|round(1) }}M $</dd>
+            </div>
+            <div class="detail-row">
+                <dt>Oscar nominations</dt>
+                <dd>{{ movie.academyAwardNominations }}</dd>
+            </div>
+            <div class="detail-row">
+                <dt>Oscar wins</dt>
+                <dd>{{ movie.academyAwardWins }}</dd>
+            </div>
+            <div class="detail-row">
+                <dt>Rotten Tomatoes</dt>
+                <dd>{{ movie.rottenTomatoesScore|round(1) }}%</dd>
+            </div>
+            <div class="detail-row detail-row-link">
+                <dt>Quotes</dt>
+                <dd><a href="{{ url_for('movies.movie_quotes', movie_id=movie._id) }}" class="movie-detail-link">View quotes</a></dd>
+            </div>
+        </dl>
+    </div>
+</section>
+{% endblock %}

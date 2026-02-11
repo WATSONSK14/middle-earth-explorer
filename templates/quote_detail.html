@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Quote{% if data and data.dialog %} – {{ data.dialog[:50] }}{% if data.dialog|length > 50 %}…{% endif %}{% endif %}{% endblock %}
+
+{% block body %}
+<section class="quote-detail-section">
+    <a href="{{ url_for('quotes.quotes') }}" class="back-link">← Quotes</a>
+    <div class="quote-detail-card">
+        {% if data and data.dialog %}
+        <blockquote class="quote-detail-dialog">"{{ data.dialog }}"</blockquote>
+        <dl class="quote-detail-meta">
+            {% if data.character %}
+            <div class="detail-row">
+                <dt>Character</dt>
+                <dd>{{ data.character }}</dd>
+            </div>
+            {% endif %}
+            {% if data.movie %}
+            <div class="detail-row">
+                <dt>Movie</dt>
+                <dd>{{ data.movie }}</dd>
+            </div>
+            {% endif %}
+        </dl>
+        {% else %}
+        <p class="quotes-empty">Quote not found.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

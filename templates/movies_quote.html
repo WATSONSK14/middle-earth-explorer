@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ data.movie or 'Movie' }} – Quotes{% endblock %}
+
+{% block body %}
+<section class="quotes-section">
+    {% if data.movie %}
+    <h1 class="page-title">{{ data.movie or 'Movie' }}</h1>
+    <p class="quotes-subtitle">Quotes by character</p>
+    {% else %}
+    {% endif %}
+
+
+    {% if data.characters %}
+    <div class="quote-character-list">
+        {% for character, dialogs in data.characters.items() %}
+        <article class="quote-character-card">
+            <h2 class="quote-character-name">{{ character }}</h2>
+            <ul class="quote-dialog-list">
+                {% for dialog in dialogs %}
+                <li class="quote-dialog-item">"{{ dialog }}"</li>
+                {% endfor %}
+            </ul>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="quotes-empty">No quotes available for this film.</p>
+    {% endif %}
+</section>
+{% endblock %}

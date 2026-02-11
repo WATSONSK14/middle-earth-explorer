@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{% if character and character.name %}{{ character.name }}{% else %}Character{% endif %}{% endblock %}
+
+{% block body %}
+<section class="character-detail-section">
+    <a href="{{ url_for('characters.characters') }}" class="back-link">← Characters</a>
+    <div class="character-detail-card">
+        <h1 class="character-detail-name">
+            {% if character and character.name %}{{ character.name }}{% else %}Unknown{% endif %}
+        </h1>
+        <dl class="character-detail-list">
+            {% if character.race %}
+            <div class="detail-row">
+                <dt>Race</dt>
+                <dd>{{ character.race }}</dd>
+            </div>
+            {% endif %}
+            {% if character.gender %}
+            <div class="detail-row">
+                <dt>Gender</dt>
+                <dd>{{ character.gender }}</dd>
+            </div>
+            {% endif %}
+            {% if character.birth %}
+            <div class="detail-row">
+                <dt>Birth</dt>
+                <dd>{{ character.birth }}</dd>
+            </div>
+            {% endif %}
+            {% if character.death %}
+            <div class="detail-row">
+                <dt>Death</dt>
+                <dd>{{ character.death }}</dd>
+            </div>
+            {% endif %}
+            {% if character.realm %}
+            <div class="detail-row">
+                <dt>Realm</dt>
+                <dd>{{ character.realm }}</dd>
+            </div>
+            {% endif %}
+            {% if character.spouse %}
+            <div class="detail-row">
+                <dt>Spouse</dt>
+                <dd>{{ character.spouse }}</dd>
+            </div>
+            {% endif %}
+            {% if character.hair %}
+            <div class="detail-row">
+                <dt>Hair</dt>
+                <dd>{{ character.hair }}</dd>
+            </div>
+            {% endif %}
+            {% if character.height %}
+            <div class="detail-row">
+                <dt>Height</dt>
+                <dd>{{ character.height }}</dd>
+            </div>
+            {% endif %}
+            {% if character.wikiUrl %}
+            <div class="detail-row">
+                <dt>Wiki</dt>
+                <dd><a href="{{ character.wikiUrl }}" target="_blank" rel="noopener" class="wiki-link">View on Wiki</a></dd>
+            </div>
+            {% endif %}
+            <div class="detail-row detail-row-link">
+                <dt>Quotes</dt>
+                <dd><a href="{{ url_for('characters.character_quotes', character_id=character._id) }}" class="movie-detail-link">View quotes</a></dd>
+            </div>
+        </dl>
+    </div>
+</section>
+{% endblock %}

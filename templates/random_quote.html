@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Random Quote{% endblock %}
+
+{% block body %}
+<section class="quote-detail-section random-quote-section">
+    <a href="{{ url_for('quotes.quotes') }}" class="back-link">← Quotes</a>
+    <h1 class="page-title">Random Quote</h1>
+    <div class="quote-detail-card">
+        {% if quote and quote.dialog %}
+        <blockquote class="quote-detail-dialog">"{{ quote.dialog }}"</blockquote>
+        <dl class="quote-detail-meta">
+            {% if quote.character %}
+            <div class="detail-row">
+                <dt>Character</dt>
+                <dd>{{ quote.character }}</dd>
+            </div>
+            {% endif %}
+            {% if quote.movie %}
+            <div class="detail-row">
+                <dt>Movie</dt>
+                <dd>{{ quote.movie }}</dd>
+            </div>
+            {% endif %}
+        </dl>
+        <a href="{{ url_for('quotes.random_quote') }}" class="random-quote-again">Another random quote</a>
+        {% else %}
+        <p class="quotes-empty">No quote available. Try again.</p>
+        <a href="{{ url_for('quotes.random_quote') }}" class="random-quote-again">Try again</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

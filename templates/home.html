@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Welcome to Middle-earth{% endblock %}
+
+{% block body %}
+<section class="hero" id="hero">
+    <!-- Animated ring -->
+    <div class="hero-ring" id="hero-ring">
+        <svg viewBox="0 0 200 200" class="ring-svg">
+            <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#c9a227;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#f5d662;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#c9a227;stop-opacity:1" />
+                </linearGradient>
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                    <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="url(#ringGrad)" stroke-width="6" filter="url(#glow)" class="ring-outer"/>
+            <circle cx="100" cy="100" r="58" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.4" class="ring-inner"/>
+            <!-- Elvish-style decorative marks -->
+            <path d="M100 28 Q105 35 100 42 Q95 35 100 28Z" fill="#c9a227" opacity="0.7" class="ring-mark"/>
+            <path d="M100 158 Q105 165 100 172 Q95 165 100 158Z" fill="#c9a227" opacity="0.7" class="ring-mark"/>
+            <path d="M28 100 Q35 105 42 100 Q35 95 28 100Z" fill="#c9a227" opacity="0.7" class="ring-mark"/>
+            <path d="M158 100 Q165 105 172 100 Q165 95 158 100Z" fill="#c9a227" opacity="0.7" class="ring-mark"/>
+        </svg>
+    </div>
+
+    <h1 class="hero-title" id="hero-title">
+        <span class="hero-title-line">Welcome to</span>
+        <span class="hero-title-accent">Middle-earth</span>
+    </h1>
+
+    <p class="hero-subtitle" id="hero-subtitle">
+        Explore the legendary world of J.R.R. Tolkien — discover books, movies, characters, and unforgettable quotes from the greatest fantasy saga ever told.
+    </p>
+
+    <div class="hero-quote" id="hero-quote">
+        <blockquote>
+            "Not all those who wander are lost."
+        </blockquote>
+        <cite>— J.R.R. Tolkien, The Fellowship of the Ring</cite>
+    </div>
+</section>
+
+<!-- Feature cards -->
+<section class="home-features" id="home-features">
+    <a href="{{ url_for('books.books') }}" class="feature-card" id="feature-books">
+        <div class="feature-icon">📚</div>
+        <h2 class="feature-title">Books</h2>
+        <p class="feature-desc">Dive into the original literary masterpieces that started it all — from The Hobbit to The Return of the King.</p>
+        <span class="feature-arrow">→</span>
+    </a>
+
+    <a href="{{ url_for('movies.movies') }}" class="feature-card" id="feature-movies">
+        <div class="feature-icon">🎬</div>
+        <h2 class="feature-title">Movies</h2>
+        <p class="feature-desc">Relive Peter Jackson's epic cinematic trilogy with detailed information about each film.</p>
+        <span class="feature-arrow">→</span>
+    </a>
+
+    <a href="{{ url_for('characters.characters') }}" class="feature-card" id="feature-characters">
+        <div class="feature-icon">⚔️</div>
+        <h2 class="feature-title">Characters</h2>
+        <p class="feature-desc">Meet the heroes, villains, and legends of Middle-earth — from Gandalf to Gollum.</p>
+        <span class="feature-arrow">→</span>
+    </a>
+
+    <a href="{{ url_for('quotes.quotes') }}" class="feature-card" id="feature-quotes">
+        <div class="feature-icon">💬</div>
+        <h2 class="feature-title">Quotes</h2>
+        <p class="feature-desc">Discover the most iconic and memorable lines spoken throughout the saga.</p>
+        <span class="feature-arrow">→</span>
+    </a>
+
+    <a href="{{ url_for('quotes.random_quote') }}" class="feature-card feature-card-wide" id="feature-random">
+        <div class="feature-icon">🎲</div>
+        <h2 class="feature-title">Random Quote</h2>
+        <p class="feature-desc">Feeling adventurous? Get a random quote from across Middle-earth and discover something unexpected.</p>
+        <span class="feature-arrow">→</span>
+    </a>
+</section>
+
+<!-- Decorative divider -->
+<div class="home-divider">
+    <span class="divider-star">✦</span>
+</div>
+
+<!-- Info section -->
+<section class="home-info" id="home-info">
+    <h2 class="home-info-title">About This Project</h2>
+    <p class="home-info-text">
+        This web application brings the world of <strong>The Lord of the Rings</strong> to your fingertips.
+        Powered by <a href="https://the-one-api.dev/" target="_blank" rel="noopener">The One API</a>,
+        it provides a beautifully crafted interface to explore Tolkien's universe — browse through books and their chapters,
+        discover details about movies, learn about hundreds of characters, and read quotes from the trilogy.
+    </p>
+</section>
+{% endblock %}

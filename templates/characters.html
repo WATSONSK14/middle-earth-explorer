@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Characters{% endblock %}
+
+{% block body %}
+
+<section class="characters-section">
+
+<h1 class="page-title">Characters</h1>
+
+<form method="GET" class="search-form">
+
+    <input 
+        type="text"
+        name="name"
+        placeholder="Search character..."
+        value="{{ name if name else '' }}"
+        class="search-input"
+    >
+
+    <input type="hidden" name="page" value="1">
+
+    <button type="submit" class="search-btn">
+        Search
+    </button>
+
+    {% if name %}
+        <a href="{{ url_for('characters.characters') }}" class="clear-btn">
+            Clear
+        </a>
+    {% endif %}
+
+</form>
+
+
+<div class="characters-list">
+
+    {% if characters %}
+
+        {% for character in characters %}
+
+            <div class="character-item">
+
+                {% if character.name %}
+
+                    <a href="{{ url_for('characters.character_detail', character_id=character._id) }}">
+                        {{ character.name }}
+                    </a>
+
+                {% else %}
+
+                    Unknown
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No characters found.</p>
+
+    {% endif %}
+
+</div>
+
+
+<div class="pagination">
+
+    {% if page > 1 %}
+
+        <a href="{{ url_for('characters.characters', page=page-1, name=name) }}" class="pagination-btn">
+            ← Previous
+        </a>
+
+    {% endif %}
+
+
+    {% for p in range(1, total_pages + 1) %}
+
+        {% if p == page %}
+
+            <span class="pagination-current">
+                {{ p }}
+            </span>
+
+        {% else %}
+
+            <a href="{{ url_for('characters.characters', page=p, name=name) }}" class="pagination-btn">
+                {{ p }}
+            </a>
+
+        {% endif %}
+
+    {% endfor %}
+
+
+    {% if page < total_pages %}
+        <a href="{{ url_for('characters.characters', page=page+1, name=name) }}" class="pagination-btn">
+            Next →
+        </a>
+
+    {% endif %}
+
+</div>
+
+</section>
+
+{% endblock %}

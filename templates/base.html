@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Base{% endblock %} | Middle-earth</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+            <a href="{{ url_for('books.books') }}" class="nav-link">Books</a>
+            <a href="{{ url_for('movies.movies') }}" class="nav-link">Movies</a>
+            <a href="{{ url_for('characters.characters') }}" class="nav-link">Characters</a>
+            <a href="{{ url_for('quotes.quotes') }}" class="nav-link">Quotes</a>
+            <a href="{{ url_for('quotes.random_quote') }}" class="nav-link">Random Quote</a>
+
+        </nav>
+    </header>
+    <main class="main">
+        {% block body %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <p>Data: <a href="https://the-one-api.dev/" target="_blank" rel="noopener">The One API</a></p>
+    </footer>
+</body>
+
+</html>
