@@ -249,7 +249,7 @@ The One API allows **100 requests per 10 minutes**. If you hit the limit, the ap
 
 | Project | Description | Tech |
 |---------|-------------|------|
-| [☕ Cafe API Site](https://github.com/WATSONSK14/-Cafe-API-Site) | Modern cafe discovery platform with global database, smart filtering & JWT auth | Python, Flask, PostgreSQL |
+| [☕ Cafe API Site](https://github.com/WATSONSK14/-Cafe-API-Site) | Modern cafe discovery platform with global database, smart filtering & API-key auth | Python, Flask, PostgreSQL |
 | [📝 Flask Portfolio Blog](https://github.com/WATSONSK14/Flask-Portfolio-Blog) | Full-stack portfolio with auth, like/dislike system & admin panel | Python, Flask, HTML |
 | [📋 TaskFlow Flask](https://github.com/WATSONSK14/TaskFlow-Flask) | Modern task management app with board–list–task hierarchy | Python, Flask, SQLAlchemy |
 ---
